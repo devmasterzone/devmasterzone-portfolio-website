@@ -1,0 +1,11 @@
+RESUME PLACEHOLDER
+==================
+Place your resume PDF file here as: Resume.pdf
+
+Download links throughout the portfolio point to:
+  assets/Resume.pdf
+
+Steps:
+1. Export your resume as PDF
+2. Rename it to: Rahul_Sharma_Resume.pdf  
+3. Replace this file with your actual PDF

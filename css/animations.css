@@ -1,0 +1,105 @@
+/* ============================================================
+   ANIMATIONS CSS
+   ============================================================ */
+
+/* ─── Keyframes ─── */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes scrollDown {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px var(--primary-glow); }
+  50% { box-shadow: 0 0 40px var(--primary-glow), 0 0 60px var(--accent-glow); }
+}
+
+/* ─── Reveal Animations ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal-right {
+  transform: translateX(40px);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) translateX(0);
+}
+
+/* Staggered children */
+.services-grid .service-card:nth-child(1) { transition-delay: 0.05s; }
+.services-grid .service-card:nth-child(2) { transition-delay: 0.10s; }
+.services-grid .service-card:nth-child(3) { transition-delay: 0.15s; }
+.services-grid .service-card:nth-child(4) { transition-delay: 0.20s; }
+.services-grid .service-card:nth-child(5) { transition-delay: 0.25s; }
+.services-grid .service-card:nth-child(6) { transition-delay: 0.30s; }
+.services-grid .service-card:nth-child(7) { transition-delay: 0.35s; }
+.services-grid .service-card:nth-child(8) { transition-delay: 0.40s; }
+
+.projects-grid .project-card:nth-child(1) { transition-delay: 0.05s; }
+.projects-grid .project-card:nth-child(2) { transition-delay: 0.12s; }
+.projects-grid .project-card:nth-child(3) { transition-delay: 0.18s; }
+.projects-grid .project-card:nth-child(4) { transition-delay: 0.05s; }
+.projects-grid .project-card:nth-child(5) { transition-delay: 0.12s; }
+.projects-grid .project-card:nth-child(6) { transition-delay: 0.18s; }
+
+.edu-grid .edu-card:nth-child(1) { transition-delay: 0.05s; }
+.edu-grid .edu-card:nth-child(2) { transition-delay: 0.12s; }
+.edu-grid .edu-card:nth-child(3) { transition-delay: 0.18s; }
+.edu-grid .edu-card:nth-child(4) { transition-delay: 0.24s; }
+
+/* ─── Page Load Animations ─── */
+.hero-content .hero-greeting { animation: fadeInUp 0.6s ease both 0.3s; }
+.hero-content .hero-title    { animation: fadeInUp 0.6s ease both 0.45s; }
+.hero-content .hero-subtitle { animation: fadeInUp 0.6s ease both 0.55s; }
+.hero-content .hero-desc     { animation: fadeInUp 0.6s ease both 0.65s; }
+.hero-content .hero-btns     { animation: fadeInUp 0.6s ease both 0.75s; }
+.hero-content .hero-stats    { animation: fadeInUp 0.6s ease both 0.85s; }
+.hero-visual                 { animation: fadeInRight 0.8s ease both 0.5s; }
+
+/* ─── Avatar Glow ─── */
+.avatar-placeholder { animation: pulseGlow 3s ease-in-out infinite; }
+
+/* ─── Skill Bars ─── */
+.skill-fill.animate { transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ─── Nav Underline Active Indicator ─── */
+.nav-link.active {
+  position: relative;
+}
+
+/* ─── Project Card Hover Shimmer ─── */
+.project-card .project-img {
+  transition: background var(--transition);
+}
+.project-card:hover .project-img {
+  background: var(--surface);
+}
+
+/* ─── Card hover lift ─── */
+.edu-card, .service-card, .project-card, .timeline-card {
+  will-change: transform;
+}
+
+/* ─── Input focus ring ─── */
+.form-group input, .form-group textarea {
+  will-change: box-shadow, border-color;
+}
